@@ -18,6 +18,9 @@
 	var best = readBest();
 	var won = false;
 	var statusKey = 'g2048.status.ready';
+	var leaderboard = window.Leaderboard
+		? window.Leaderboard.create({ game: '2048' })
+		: { offer: function () {}, setGame: function () {} };
 
 	function t(key, vars) {
 		return window.I18n ? window.I18n.t(key, vars) : key;
@@ -178,6 +181,7 @@
 		spawnTile();
 		if (!hasMoves()) {
 			statusKey = 'g2048.status.over';
+			leaderboard.offer(score);
 		}
 		render();
 	}
@@ -246,7 +250,13 @@
 		}
 	}
 
-	restartBtn.addEventListener('click', reset);
+	restartBtn.addEventListener('click', function () {
+		// Rozehraná hra se při restartu nabídne do žebříčku stejně jako prohraná.
+		if (score > 0 && statusKey !== 'g2048.status.over') {
+			leaderboard.offer(score);
+		}
+		reset();
+	});
 	document.addEventListener('keydown', onKeyDown);
 	boardEl.addEventListener('touchstart', onTouchStart, { passive: true });
 	boardEl.addEventListener('touchend', onTouchEnd, { passive: true });

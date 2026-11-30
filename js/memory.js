@@ -33,6 +33,9 @@
 	var timer = null;
 	var mismatchTimer = null;
 	var generation = 0;
+	var leaderboard = window.Leaderboard
+		? window.Leaderboard.create({ game: 'memory-' + difficulty.value, ascending: true, subtitleKey: 'memory.difficulty.' + difficulty.value })
+		: { offer: function () {}, setGame: function () {} };
 	var won = false;
 	var lastAnnouncement = '';
 
@@ -114,6 +117,7 @@
 			time: formatTime(elapsedSeconds),
 			moves: moves
 		});
+		leaderboard.offer(moves, { seconds: elapsedSeconds });
 	}
 
 	function handleCardClick(card) {
@@ -178,6 +182,7 @@
 		if ([4, 6, 8, 10, 12].indexOf(size) === -1) {
 			throw new Error('Unsupported Pexeso board size: ' + difficulty.value);
 		}
+		leaderboard.setGame('memory-' + size, 'memory.difficulty.' + size);
 		pairCount = size * size / 2;
 		matchedPairs = 0;
 		moves = 0;

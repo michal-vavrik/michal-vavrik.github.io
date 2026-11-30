@@ -42,6 +42,26 @@ v prohlížeči a nevyžadují další instalaci:
 Nejlepší skóre v Tetrisu, Snake a 2048 se ukládá v localStorage tohoto
 prohlížeče. Hry jsou dostupné v češtině a angličtině.
 
+### Síň slávy (sdílený žebříček)
+
+Pod každou hrou je sdílená tabulka deseti nejlepších výsledků pro všechny
+návštěvníky. Po skončení hry lze výsledek uložit pod přezdívkou (2–16 znaků:
+písmena, číslice, mezery, `_`, `.`, `-`); přezdívka se pamatuje v prohlížeči.
+Snake, Tetris a 2048 řadí podle nejvyššího skóre (2048 nabídne uložení i při
+restartu rozehrané hry), Pexeso má žebříček pro každou velikost zvlášť a řadí
+podle nejmenšího počtu tahů, při shodě podle času. Výsledky se neověřují na
+serveru, takže je lze podvrhnout.
+
+Žebříček běží na [Supabase](https://supabase.com) a bez nastavení zůstává skrytý:
+
+1. Založte projekt na Supabase (stačí bezplatný tarif).
+2. V **SQL Editor** spusťte obsah souboru [supabase/leaderboard.sql](./supabase/leaderboard.sql).
+   Vytvoří tabulku `scores`, která dovoluje anonymně jen číst a přidávat.
+3. V **Project Settings → API** zkopírujte Project URL a publishable (anon) klíč
+   do [js/leaderboard-config.js](./js/leaderboard-config.js). Tento klíč je veřejný;
+   nikdy sem nedávejte secret ani service_role klíč.
+4. Nevhodné záznamy smažete v **Table Editor** u tabulky `scores`.
+
 ## Anime
 
 [Anime](./anime.html) zobrazuje seznam z `data/anime.json`. Stránku otevře

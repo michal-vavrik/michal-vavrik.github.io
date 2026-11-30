@@ -30,6 +30,9 @@
 	var startBtn = document.getElementById('snake-start');
 	var restartBtn = document.getElementById('snake-restart');
 	var padEl = document.getElementById('snake-pad');
+	var leaderboard = window.Leaderboard
+		? window.Leaderboard.create({ game: 'snake' })
+		: { offer: function () {}, setGame: function () {} };
 
 	var STORAGE_KEY = 'snake-highscore';
 	/** Počet buněk mřížky na stranu. */
@@ -406,6 +409,7 @@
 		draw();
 		setStartLabel('snake.button.again');
 		showOverlay(titleKey, textKey, { score: score });
+		leaderboard.offer(score);
 	}
 
 	function gameOver() {
@@ -421,6 +425,9 @@
 	document.addEventListener('keydown', function (event) {
 		// Při otevřeném přihlašovacím dialogu hru neovládáme.
 		if (document.body.classList.contains('auth-modal-open')) {
+			return;
+		}
+		if (event.target.closest && event.target.closest('input, textarea, select, .leaderboard')) {
 			return;
 		}
 

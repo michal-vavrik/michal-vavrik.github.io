@@ -10,6 +10,9 @@
 	var nextCanvas = document.getElementById('tetris-next');
 	var nextContext = nextCanvas.getContext('2d');
 	var board = canvas.parentElement;
+	var leaderboard = window.Leaderboard
+		? window.Leaderboard.create({ game: 'tetris' })
+		: { offer: function () {}, setGame: function () {} };
 	var scoreEl = document.getElementById('tetris-score');
 	var bestEl = document.getElementById('tetris-best');
 	var levelEl = document.getElementById('tetris-level');
@@ -319,6 +322,7 @@
 		setOverlay('tetris.status.over', 'tetris.status.overHint');
 		updatePauseButton();
 		draw();
+		leaderboard.offer(score);
 	}
 
 	function hardDrop() {
@@ -454,6 +458,9 @@
 			return true;
 		}
 		if (/^(INPUT|TEXTAREA|SELECT)$/i.test(target.tagName)) {
+			return true;
+		}
+		if (target.closest('.leaderboard')) {
 			return true;
 		}
 		return target.tagName === 'BUTTON' && !target.closest('.tetris');
